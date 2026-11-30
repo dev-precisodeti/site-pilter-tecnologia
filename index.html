@@ -72,7 +72,6 @@
         <a href="#arquitetura" class="nav-link">Cenários</a>
         <a href="#simulador" class="nav-link">Dimensionador</a>
         <a href="/blog/" class="nav-link">Blog</a>
-        <a href="#segunda-via" class="nav-link nav-link-highlight">2ª Via de Fatura</a>
         <a href="#contato" class="nav-link">Contato</a>
       </nav>
 
@@ -762,7 +761,7 @@
             </div>
             <h2 class="section-title">Retirar <span class="text-gradient">2ª Via de Fatura</span></h2>
             <p class="section-desc">
-              Consulte rapidamente seus boletos e faturas em aberto informando o <strong>CPF</strong>, <strong>CNPJ</strong> ou o <strong>Nome da Empresa / Cliente</strong>.
+              Consulte rapidamente seus boletos e faturas em aberto informando apenas o seu <strong>CPF</strong> ou <strong>CNPJ</strong>.
             </p>
           </div>
 
@@ -773,7 +772,9 @@
                 type="text"
                 id="invoiceQuery"
                 name="invoiceQuery"
-                placeholder="Digite o CPF, CNPJ ou Nome da Empresa..."
+                placeholder="Digite apenas o CPF ou CNPJ (somente números ou formatado)..."
+                inputmode="numeric"
+                maxlength="18"
                 autocomplete="off"
                 required
               />

@@ -264,9 +264,24 @@ function initAsaasInvoicePortal() {
   if (!form || !input || !resultsArea) return;
 
   input.addEventListener('input', () => {
-    const val = input.value.trim();
+    // Allow digits only and apply automatic CPF (11) or CNPJ (14) mask
+    const digits = input.value.replace(/\D/g, '').slice(0, 14);
+    let formatted = digits;
+    if (digits.length <= 11) {
+      if (digits.length > 9) {
+        formatted = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+      } else if (digits.length > 6) {
+        formatted = `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+      } else if (digits.length > 3) {
+        formatted = `${digits.slice(0, 3)}.${digits.slice(3)}`;
+      }
+    } else {
+      formatted = `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
+    }
+    input.value = formatted;
+
     if (clearBtn) {
-      clearBtn.hidden = val.length === 0;
+      clearBtn.hidden = digits.length === 0;
     }
   });
 
@@ -283,13 +298,24 @@ function initAsaasInvoicePortal() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const rawQuery = input.value.trim();
-    if (rawQuery.length < 3) return;
+    const digits = rawQuery.replace(/\D/g, '');
+
+    if (digits.length !== 11 && digits.length !== 14) {
+      resultsArea.hidden = false;
+      resultsArea.innerHTML = `
+        <div class="invoice-error-box">
+          <strong style="display: block; margin-bottom: 4px;">CPF ou CNPJ inválido</strong>
+          <p style="font-size: 0.9rem;">Por segurança (LGPD), informe um <strong>CPF (11 dígitos)</strong> ou <strong>CNPJ (14 dígitos)</strong> completo para consultar suas faturas.</p>
+        </div>
+      `;
+      return;
+    }
 
     resultsArea.hidden = false;
     resultsArea.innerHTML = `
       <div class="invoice-loading">
         <p class="mono-text">CONSULTANDO FATURAS NO ASAAS...</p>
-        <p style="color: var(--ink-secondary); font-size: 0.9rem; margin-top: 6px;">Aguarde um instante enquanto localizamos seu cadastro.</p>
+        <p style="color: var(--ink-secondary); font-size: 0.9rem; margin-top: 6px;">Aguarde um instante enquanto localizamos seu CPF/CNPJ.</p>
       </div>
     `;
 
@@ -298,7 +324,7 @@ function initAsaasInvoicePortal() {
     }
 
     try {
-      const response = await fetch(`/api/faturas?q=${encodeURIComponent(rawQuery)}`);
+      const response = await fetch(`/api/faturas?q=${encodeURIComponent(digits)}`);
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
         throw new Error('STATIC_HOST_FALLBACK');

@@ -65,28 +65,19 @@ class PilterPortalHandler(SimpleHTTPRequestHandler):
         qs = urllib.parse.parse_qs(raw_query)
         query = (qs.get("q", [""])[0] or "").strip()
 
-        if len(query) < 3:
-            self.send_json(400, {
-                "ok": False,
-                "error": "Informe um CPF, CNPJ ou Nome com pelo menos 3 caracteres."
-            })
-            return
-
         digits = "".join(ch for ch in query if ch.isdigit())
         is_cpf_cnpj = len(digits) in (11, 14)
 
+        if not is_cpf_cnpj:
+            self.send_json(400, {
+                "ok": False,
+                "error": "Por segurança (LGPD), informe um CPF (11 dígitos) ou CNPJ (14 dígitos) válido."
+            })
+            return
+
         try:
-            customers = []
-            if is_cpf_cnpj:
-                res = asaas_get("/customers", {"cpfCnpj": digits, "limit": 10})
-                customers = res.get("data", [])
-            else:
-                # Search by name or company name
-                res = asaas_get("/customers", {"name": query, "limit": 10})
-                customers = res.get("data", [])
-                if not customers and len(digits) >= 5:
-                    res_doc = asaas_get("/customers", {"cpfCnpj": digits, "limit": 10})
-                    customers = res_doc.get("data", [])
+            res = asaas_get("/customers", {"cpfCnpj": digits, "limit": 10})
+            customers = res.get("data", [])
 
             if not customers:
                 self.send_json(200, {
