@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Página não encontrada | Pilter Tecnologia</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/png" href="/logo-icone.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pilter-red: #D93823;
+      --pilter-orange: #E07D16;
+      --pilter-yellow: #EAB308;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border-hairline: #E2E8F0;
+      --bg-subtle: #F8FAFC;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #FFFFFF;
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .topbar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pilter-red);
+    }
+
+    /* Main Content */
+    .main-404 {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      text-align: center;
+    }
+
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--pilter-red);
+      background: rgba(217, 56, 35, 0.08);
+      border: 1px solid rgba(217, 56, 35, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      max-width: 600px;
+      margin: 0 auto 28px;
+      line-height: 1.55;
+    }
+
+    .subtitle strong {
+      color: var(--ink-primary);
+    }
+
+    /* Dino Game Container */
+    .game-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      margin-bottom: 28px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .game-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .hud-scores {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hud-scores strong {
+      color: var(--ink-primary);
+      font-size: 0.9rem;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    canvas#dinoGame {
+      display: block;
+      width: 100%;
+      height: 220px;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(2px);
+      gap: 10px;
+      padding: 16px;
+      transition: opacity 0.2s ease;
+    }
+
+    .game-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .overlay-hint {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .btn-play {
+      margin-top: 4px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-play:hover {
+      background: var(--pilter-red);
+      transform: translateY(-1px);
+    }
+
+    .game-tip {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--bg-subtle);
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-dark {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #1E293B;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      border: 1px solid #CBD5E1;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer-404 {
+      border-top: 1px solid var(--border-hairline);
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+      canvas#dinoGame {
+        height: 185px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand-logo" aria-label="Voltar para a Pilter Tecnologia">
+      <img src="/preview-nova-logo.png" alt="Pilter Tecnologia" />
+    </a>
+    <div class="status-chip">
+      <span class="status-dot"></span>
+      <span>ERRO HTTP 404 • ROTA NÃO ENCONTRADA</span>
+    </div>
+  </header>
+
+  <main class="main-404">
+    <div class="error-badge">404 • PÁGINA NÃO ENCONTRADA</div>
+    <h1>Ops! Essa página saiu da rota — mas a nossa fibra continua 100% online.</h1>
+    <p class="subtitle">
+      O endereço que você tentou acessar não existe ou foi movido. Enquanto volta para o site da <strong>Pilter Tecnologia</strong>, que tal bater o recorde do <strong>Dino da Pilter</strong>?
+    </p>
+
+    <section class="game-card" aria-label="Jogo do Dinossauro 404">
+      <div class="game-hud">
+        <span>PILTER DINO RUN • MODO 404</span>
+        <div class="hud-scores">
+          <span>RECORDE <strong id="hiScoreEl">00000</strong></span>
+          <span>PONTOS <strong id="scoreEl">00000</strong></span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="gameContainer">
+        <canvas id="dinoGame" width="800" height="220"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+          <div class="overlay-title" id="overlayTitle">Pressione ESPAÇO ou toque para jogar!</div>
+          <div class="overlay-hint" id="overlayHint">Pule os obstáculos e mostre que sua conexão não cai</div>
+          <button type="button" class="btn-play" id="startBtn">Iniciar Jogo</button>
+        </div>
+      </div>
+
+      <p class="game-tip">
+        Controles: <span class="kbd">Espaço</span> ou <span class="kbd">↑</span> para pular • No celular, basta tocar na tela.
+      </p>
+    </section>
+
+    <div class="actions">
+      <a href="/" class="btn btn-dark">← Voltar para a Página Inicial</a>
+      <a href="/#segunda-via" class="btn btn-outline">2ª Via de Fatura</a>
+      <a href="https://wa.me/5521981057448?text=Ol%C3%A1%2C%20Pilter%20Tecnologia!%20Ca%C3%AD%20na%20p%C3%A1gina%20404%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener" class="btn btn-outline">Falar no WhatsApp (21) 98105-7448</a>
+    </div>
+  </main>
+
+  <footer class="footer-404">
+    &copy; <span id="yearEl">2026</span> <strong>Pilter Tecnologia LTDA</strong> • CNPJ 11.040.665/0001-45 • Link Dedicado, Semidedicado, Satélite, TI &amp; CFTV
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('yearEl').textContent = new Date().getFullYear();
+
+      const canvas = document.getElementById('dinoGame');
+      const ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('gameOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayHint = document.getElementById('overlayHint');
+      const startBtn = document.getElementById('startBtn');
+      const scoreEl = document.getElementById('scoreEl');
+      const hiScoreEl = document.getElementById('hiScoreEl');
+      const gameContainer = document.getElementById('gameContainer');
+
+      const W = 800;
+      const H = 220;
+      const GROUND_Y = 182;
+
+      let state = 'idle'; // idle | running | gameover
+      let score = 0;
+      let hiScore = Number(localStorage.getItem('pilter_dino_hiscore') || 0);
+      let speed = 6.2;
+      let frame = 0;
+      let animId = null;
+
+      hiScoreEl.textContent = String(hiScore).padStart(5, '0');
+
+      const dino = {
+        x: 72,
+        y: GROUND_Y - 46,
+        w: 40,
+        h: 46,
+        vy: 0,
+        gravity: 0.72,
+        jumpForce: -13.2,
+        grounded: true,
+        legFrame: 0
+      };
+
+      let obstacles = [];
+      let clouds = [
+        { x: 180, y: 42, w: 46 },
+        { x: 460, y: 62, w: 58 },
+        { x: 700, y: 36, w: 42 }
+      ];
+      let groundDots = Array.from({ length: 28 }, (_, i) => ({
+        x: i * 32 + Math.random() * 16,
+        y: GROUND_Y + 6 + Math.random() * 14,
+        w: 3 + Math.random() * 8
+      }));
+
+      let nextObstacleIn = 75;
+
+      function resetGame() {
+        score = 0;
+        speed = 6.2;
+        frame = 0;
+        obstacles = [];
+        nextObstacleIn = 70;
+        dino.y = GROUND_Y - dino.h;
+        dino.vy = 0;
+        dino.grounded = true;
+        scoreEl.textContent = '00000';
+      }
+
+      function startGame() {
+        resetGame();
+        state = 'running';
+        overlay.classList.add('hidden');
+        if (!animId) loop();
+      }
+
+      function jump() {
+        if (state === 'idle' || state === 'gameover') {
+          startGame();
+          return;
+        }
+        if (dino.grounded) {
+          dino.vy = dino.jumpForce;
+          dino.grounded = false;
+        }
+      }
+
+      // Draw pixel-art T-Rex (classic browser dinosaur style + Pilter orange crest accent)
+      function drawDino(x, y, isDead) {
+        const px = 4;
+        ctx.save();
+        ctx.translate(Math.round(x), Math.round(y));
+
+        // Body & Head (Deep Charcoal #0F172A)
+        ctx.fillStyle = '#0F172A';
+        // Head
+        ctx.fillRect(4 * px, 0, 6 * px, 4 * px);
+        ctx.fillRect(5 * px, -px, 4 * px, px);
+        // Jaw
+        ctx.fillRect(6 * px, 4 * px, 3 * px, px);
+        // Neck & Torso
+        ctx.fillRect(3 * px, 4 * px, 3 * px, 2 * px);
+        ctx.fillRect(2 * px, 5 * px, 5 * px, 4 * px);
+        ctx.fillRect(1 * px, 6 * px, 2 * px, 3 * px);
+        // Tail
+        ctx.fillRect(0, 5 * px, px, 3 * px);
+        ctx.fillRect(-px, 4 * px, px, 2 * px);
+        // Little arm
+        ctx.fillRect(7 * px, 6 * px, 2 * px, px);
+        ctx.fillRect(8 * px, 7 * px, px, px);
+
+        // Eye (White or Red X if crashed)
+        ctx.fillStyle = isDead ? '#D93823' : '#FFFFFF';
+        ctx.fillRect(5 * px, px, px, px);
+
+        // Pilter Brand Accent (tiny signal leaf crest on back)
+        ctx.fillStyle = '#D93823';
+        ctx.fillRect(2 * px, 4 * px, px, px);
+        ctx.fillStyle = '#E07D16';
+        ctx.fillRect(1 * px, 5 * px, px, px);
+
+        // Running Legs
+        ctx.fillStyle = '#0F172A';
+        if (!dino.grounded || isDead) {
+          ctx.fillRect(2 * px, 9 * px, px, 2.5 * px);
+          ctx.fillRect(5 * px, 9 * px, px, 2.5 * px);
+        } else if (Math.floor(frame / 6) % 2 === 0) {
+          ctx.fillRect(2 * px, 9 * px, px, 2.5 * px);
+          ctx.fillRect(2 * px, 11 * px, 2 * px, 0.5 * px);
+          ctx.fillRect(5 * px, 9 * px, px, 1.3 * px);
+        } else {
+          ctx.fillRect(2 * px, 9 * px, px, 1.3 * px);
+          ctx.fillRect(5 * px, 9 * px, px, 2.5 * px);
+          ctx.fillRect(5 * px, 11 * px, 2 * px, 0.5 * px);
+        }
+
+        ctx.restore();
+      }
+
+      // Draw Cactus / Wi-Fi Tower Obstacle
+      function drawObstacle(obs) {
+        ctx.save();
+        ctx.translate(Math.round(obs.x), Math.round(obs.y));
+
+        if (obs.type === 'cactus') {
+          ctx.fillStyle = '#334155';
+          const cx = Math.floor(obs.w / 2) - 4;
+          // Center stem
+          ctx.fillRect(cx, 0, 8, obs.h);
+          // Left arm
+          ctx.fillRect(0, 12, 6, 14);
+          ctx.fillRect(0, 22, cx + 2, 5);
+          // Right arm
+          ctx.fillRect(obs.w - 6, 8, 6, 16);
+          ctx.fillRect(cx + 6, 18, obs.w - (cx + 6), 5);
+        } else {
+          // Double cactus cluster
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(6, 4, 7, obs.h - 4);
+          ctx.fillRect(0, 14, 5, 10);
+          ctx.fillRect(0, 20, 8, 4);
+
+          ctx.fillRect(24, 0, 8, obs.h);
+          ctx.fillRect(32, 10, 6, 12);
+          ctx.fillRect(30, 18, 8, 4);
+        }
+
+        // Small orange tip on top
+        ctx.fillStyle = '#E07D16';
+        ctx.fillRect(Math.floor(obs.w / 2) - 2, -3, 4, 3);
+        ctx.restore();
+      }
+
+      function drawCloud(c) {
+        ctx.fillStyle = '#E2E8F0';
+        ctx.beginPath();
+        ctx.roundRect(c.x, c.y, c.w, 12, 6);
+        ctx.roundRect(c.x + 10, c.y - 7, c.w * 0.55, 10, 5);
+        ctx.fill();
+      }
+
+      function spawnObstacle() {
+        const isDouble = Math.random() > 0.55;
+        const h = isDouble ? 40 : 34 + Math.floor(Math.random() * 14);
+        const w = isDouble ? 38 : 22;
+        obstacles.push({
+          x: W + 20,
+          y: GROUND_Y - h,
+          w,
+          h,
+          type: isDouble ? 'double' : 'cactus'
+        });
+      }
+
+      function update() {
+        if (state !== 'running') return;
+
+        frame++;
+        score += 0.15;
+        const displayScore = Math.floor(score);
+        scoreEl.textContent = String(displayScore).padStart(5, '0');
+
+        // Gradual speed progression
+        speed = Math.min(13.5, 6.2 + displayScore * 0.0045);
+
+        // Dino physics
+        dino.vy += dino.gravity;
+        dino.y += dino.vy;
+        if (dino.y >= GROUND_Y - dino.h) {
+          dino.y = GROUND_Y - dino.h;
+          dino.vy = 0;
+          dino.grounded = true;
+        }
+
+        // Clouds
+        for (const c of clouds) {
+          c.x -= speed * 0.18;
+          if (c.x + c.w < -10) {
+            c.x = W + 30 + Math.random() * 100;
+            c.y = 26 + Math.random() * 48;
+          }
+        }
+
+        // Ground pebbles
+        for (const d of groundDots) {
+          d.x -= speed;
+          if (d.x + d.w < 0) {
+            d.x = W + Math.random() * 30;
+          }
+        }
+
+        // Spawn obstacles
+        nextObstacleIn--;
+        if (nextObstacleIn <= 0) {
+          spawnObstacle();
+          nextObstacleIn = Math.max(42, Math.floor(72 - speed * 2.1 + Math.random() * 45));
+        }
+
+        // Move & check collisions (forgiving hitbox)
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const obs = obstacles[i];
+          obs.x -= speed;
+          if (obs.x + obs.w < -20) {
+            obstacles.splice(i, 1);
+            continue;
+          }
+
+          const hitX = dino.x + 8 < obs.x + obs.w - 4 && dino.x + dino.w - 8 > obs.x + 4;
+          const hitY = dino.y + 6 < obs.y + obs.h - 4 && dino.y + dino.h - 4 > obs.y + 4;
+
+          if (hitX && hitY) {
+            state = 'gameover';
+            if (displayScore > hiScore) {
+              hiScore = displayScore;
+              localStorage.setItem('pilter_dino_hiscore', String(hiScore));
+              hiScoreEl.textContent = String(hiScore).padStart(5, '0');
+            }
+            overlayTitle.textContent = `Fim de jogo! Você fez ${displayScore} pontos`;
+            overlayHint.textContent = 'Pressione ESPAÇO ou clique abaixo para tentar bater o recorde';
+            startBtn.textContent = 'Jogar Novamente';
+            overlay.classList.remove('hidden');
+          }
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Clouds
+        for (const c of clouds) {
+          drawCloud(c);
+        }
+
+        // Horizon Line
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND_Y);
+        ctx.lineTo(W, GROUND_Y);
+        ctx.stroke();
+
+        // Ground pebbles
+        ctx.fillStyle = '#CBD5E1';
+        for (const d of groundDots) {
+          ctx.fillRect(d.x, d.y, d.w, 2);
+        }
+
+        // Obstacles
+        for (const obs of obstacles) {
+          drawObstacle(obs);
+        }
+
+        // Dino
+        drawDino(dino.x, dino.y, state === 'gameover');
+      }
+
+      function loop() {
+        update();
+        draw();
+        animId = requestAnimationFrame(loop);
+      }
+
+      // Controls
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+          e.preventDefault();
+          jump();
+        }
+      });
+
+      gameContainer.addEventListener('pointerdown', (e) => {
+        if (e.target === startBtn) return;
+        jump();
+      });
+
+      startBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startGame();
+      });
+
+      // Initial render
+      draw();
+    })();
+  </script>
+</body>
+</html>
