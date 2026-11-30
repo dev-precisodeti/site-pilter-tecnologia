@@ -765,27 +765,56 @@
             </p>
           </div>
 
-          <form id="invoiceSearchForm" class="invoice-search-bar">
-            <div class="invoice-input-wrap">
-              <i data-lucide="search" class="invoice-search-icon"></i>
-              <input
-                type="text"
-                id="invoiceQuery"
-                name="invoiceQuery"
-                placeholder="Digite apenas o CPF ou CNPJ (somente números ou formatado)..."
-                inputmode="numeric"
-                maxlength="18"
-                autocomplete="off"
-                required
-              />
-              <button type="button" class="invoice-clear-btn" id="invoiceClearBtn" aria-label="Limpar busca" hidden>
-                <i data-lucide="x" class="icon-xs"></i>
+          <form id="invoiceSearchForm" class="invoice-search-form">
+            <!-- Invisible Honeypot against automated bots -->
+            <input type="text" id="invoiceWebsiteTrap" name="website" tabindex="-1" autocomplete="off" class="hp-trap" aria-hidden="true" />
+
+            <div class="invoice-search-bar">
+              <div class="invoice-input-wrap">
+                <i data-lucide="search" class="invoice-search-icon"></i>
+                <input
+                  type="text"
+                  id="invoiceQuery"
+                  name="invoiceQuery"
+                  placeholder="Digite apenas o CPF ou CNPJ (somente números ou formatado)..."
+                  inputmode="numeric"
+                  maxlength="18"
+                  autocomplete="off"
+                  required
+                />
+                <button type="button" class="invoice-clear-btn" id="invoiceClearBtn" aria-label="Limpar busca" hidden>
+                  <i data-lucide="x" class="icon-xs"></i>
+                </button>
+              </div>
+              <button type="submit" class="btn btn-dark btn-lg" id="invoiceSubmitBtn">
+                <i data-lucide="file-search" class="icon-md"></i>
+                <span>Buscar Faturas</span>
               </button>
             </div>
-            <button type="submit" class="btn btn-dark btn-lg" id="invoiceSubmitBtn">
-              <i data-lucide="file-search" class="icon-md"></i>
-              <span>Buscar Faturas</span>
-            </button>
+
+            <!-- Anti-Bot Human Verification Bar -->
+            <div class="antibot-bar">
+              <div class="antibot-label">
+                <i data-lucide="shield-check" class="icon-xs"></i>
+                <span>Verificação anti-robô:</span>
+                <strong id="antibotQuestion" class="mono-text">Carregando desafio...</strong>
+              </div>
+              <div class="antibot-controls">
+                <input
+                  type="text"
+                  id="antibotAnswer"
+                  name="antibotAnswer"
+                  inputmode="numeric"
+                  maxlength="3"
+                  placeholder="Resposta"
+                  autocomplete="off"
+                  required
+                />
+                <button type="button" id="antibotRefreshBtn" class="antibot-refresh" title="Gerar novo cálculo" aria-label="Gerar novo cálculo">
+                  <i data-lucide="refresh-cw" class="icon-xs"></i>
+                </button>
+              </div>
+            </div>
           </form>
 
           <div class="invoice-quick-tips mono-text">

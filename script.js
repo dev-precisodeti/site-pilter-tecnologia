@@ -260,8 +260,51 @@ function initAsaasInvoicePortal() {
   const clearBtn = document.getElementById('invoiceClearBtn');
   const submitBtn = document.getElementById('invoiceSubmitBtn');
   const resultsArea = document.getElementById('invoiceResultsArea');
+  const questionEl = document.getElementById('antibotQuestion');
+  const answerInput = document.getElementById('antibotAnswer');
+  const refreshBtn = document.getElementById('antibotRefreshBtn');
+  const trapInput = document.getElementById('invoiceWebsiteTrap');
 
   if (!form || !input || !resultsArea) return;
+
+  let currentChallengeToken = '';
+
+  async function loadAntibotChallenge() {
+    if (questionEl) questionEl.textContent = 'Carregando...';
+    if (answerInput) answerInput.value = '';
+    try {
+      const res = await fetch('/api/faturas?action=challenge');
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) throw new Error('offline');
+      const data = await res.json();
+      if (data.ok && data.question && data.token) {
+        currentChallengeToken = data.token;
+        if (questionEl) questionEl.textContent = data.question;
+        return;
+      }
+      throw new Error('invalid');
+    } catch {
+      // Fallback local challenge when opened without server
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      currentChallengeToken = `local:${a + b}`;
+      if (questionEl) questionEl.textContent = `Quanto é ${a} + ${b}?`;
+    }
+  }
+
+  loadAntibotChallenge();
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => {
+      loadAntibotChallenge();
+    });
+  }
+
+  if (answerInput) {
+    answerInput.addEventListener('input', () => {
+      answerInput.value = answerInput.value.replace(/\D/g, '').slice(0, 3);
+    });
+  }
 
   input.addEventListener('input', () => {
     // Allow digits only and apply automatic CPF (11) or CNPJ (14) mask
@@ -299,6 +342,8 @@ function initAsaasInvoicePortal() {
     e.preventDefault();
     const rawQuery = input.value.trim();
     const digits = rawQuery.replace(/\D/g, '');
+    const answerVal = (answerInput?.value || '').trim();
+    const hpVal = (trapInput?.value || '').trim();
 
     if (digits.length !== 11 && digits.length !== 14) {
       resultsArea.hidden = false;
@@ -311,10 +356,22 @@ function initAsaasInvoicePortal() {
       return;
     }
 
+    if (!answerVal) {
+      resultsArea.hidden = false;
+      resultsArea.innerHTML = `
+        <div class="invoice-error-box">
+          <strong style="display: block; margin-bottom: 4px;">Verificação anti-robô obrigatória</strong>
+          <p style="font-size: 0.9rem;">Responda ao cálculo de segurança antes de buscar suas faturas.</p>
+        </div>
+      `;
+      answerInput?.focus();
+      return;
+    }
+
     resultsArea.hidden = false;
     resultsArea.innerHTML = `
       <div class="invoice-loading">
-        <p class="mono-text">CONSULTANDO FATURAS NO ASAAS...</p>
+        <p class="mono-text">VERIFICANDO SEGURANÇA E CONSULTANDO FATURAS...</p>
         <p style="color: var(--ink-secondary); font-size: 0.9rem; margin-top: 6px;">Aguarde um instante enquanto localizamos seu CPF/CNPJ.</p>
       </div>
     `;
@@ -324,12 +381,22 @@ function initAsaasInvoicePortal() {
     }
 
     try {
-      const response = await fetch(`/api/faturas?q=${encodeURIComponent(digits)}`);
+      const qs = new URLSearchParams({
+        q: digits,
+        ca: answerVal,
+        ct: currentChallengeToken,
+        hp: hpVal
+      }).toString();
+
+      const response = await fetch(`/api/faturas?${qs}`);
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
         throw new Error('STATIC_HOST_FALLBACK');
       }
       const data = await response.json();
+
+      // Always rotate the anti-bot challenge after each attempt
+      loadAntibotChallenge();
 
       if (!response.ok || !data.ok) {
         throw new Error(data.error || 'Não foi possível consultar as faturas no momento.');
