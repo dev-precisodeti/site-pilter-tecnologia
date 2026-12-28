@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Hub by Pilter — Controle de Acesso Wi-Fi, Portas Faciais &amp; Controle de Ponto</title>
+  <meta name="description" content="Access Hub by Pilter: plataforma multiempresa para controle de acesso à rede Wi-Fi (MikroTik RouterOS 7 + RADIUS/WireGuard), controle de acesso físico por reconhecimento facial e controle de ponto e presença." />
+  <meta name="keywords" content="Access Hub by Pilter, controle de acesso Wi-Fi, hotspot MikroTik, RADIUS WireGuard, controle de acesso facial Hikvision, controle de ponto, gestão de rede corporativa, Pilter Tecnologia" />
+  <meta name="author" content="Pilter Tecnologia LTDA - CNPJ 11.040.665/0001-45" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pilter.com.br/accesshub" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Pilter Tecnologia" />
+  <meta property="og:title" content="Access Hub by Pilter — Controle de Acesso Wi-Fi, Portas Faciais &amp; Ponto" />
+  <meta property="og:description" content="Unifique o controle da rede Wi-Fi corporativa, liberação de portas por reconhecimento facial e registros de presença e ponto em um único painel seguro na nuvem." />
+  <meta property="og:url" content="https://pilter.com.br/accesshub" />
+  <meta property="og:image" content="https://pilter.com.br/preview-nova-logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Access Hub by Pilter",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, MikroTik RouterOS 7, Hikvision ISAPI",
+    "description": "Plataforma corporativa multiempresa para controle de acesso à rede Wi-Fi, controle de acesso físico com reconhecimento facial e controle de ponto e presença.",
+    "url": "https://pilter.com.br/accesshub",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pilter Tecnologia LTDA",
+      "taxID": "11.040.665/0001-45",
+      "url": "https://pilter.com.br/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/logo-icone.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/accesshub/accesshub.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-wrap" aria-label="Pilter Tecnologia Início">
+        <img src="/preview-nova-logo.png" alt="Pilter Tecnologia" />
+        <span class="brand-divider"></span>
+        <span class="brand-product">Access Hub</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação Access Hub">
+        <a href="#modulos">Módulos</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#governanca">Segurança &amp; Perfis</a>
+        <a href="/">Site Pilter</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+
+      <a href="#demonstracao" class="btn btn-dark btn-sm">
+        <span>Solicitar Demonstração</span>
+        <i data-lucide="arrow-up-right" class="icon-xs"></i>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-center">
+          <div class="eyebrow">
+            <img src="/logo-icone.png" alt="" />
+            <span>SOFTWARE PROPRIETÁRIO PILTER TECNOLOGIA</span>
+            <span class="eyebrow-accent">• ACCESS HUB</span>
+          </div>
+
+          <h1>
+            Controle de acesso <span class="text-gradient">Wi-Fi, portas faciais e ponto</span> em um único painel.
+          </h1>
+
+          <p class="hero-sub">
+            O <strong>Access Hub by Pilter</strong> centraliza quem navega na sua rede wireless <strong>MikroTik</strong>, quem abre as <strong>portas por reconhecimento facial</strong> e o <strong>registro de presença e ponto</strong> dos colaboradores — com arquitetura multiempresa, túnel criptografado WireGuard e conformidade LGPD.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#demonstracao" class="btn btn-dark btn-lg">
+              <i data-lucide="calendar-check" class="icon-md"></i>
+              <span>Agendar Demonstração do Access Hub</span>
+            </a>
+            <a href="#modulos" class="btn btn-outline btn-lg">
+              <span>Explorar os 3 Módulos</span>
+              <i data-lucide="arrow-down" class="icon-md"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Unified Platform Preview -->
+        <div class="preview-window">
+          <div class="preview-bar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="preview-url mono-text">accesshub.pilter.com.br/painel • MULTIEMPRESA</div>
+            <div class="preview-live mono-text">
+              <span class="live-dot"></span>
+              <span>WIREGUARD + RADIUS + FACIAL ATIVOS</span>
+            </div>
+          </div>
+
+          <div class="preview-grid">
+            <div class="preview-panel">
+              <div class="panel-top">
+                <div class="panel-icon"><i data-lucide="wifi"></i></div>
+                <span class="panel-badge">WI-FI CORPORATIVO</span>
+              </div>
+              <h3>Rede Wireless (MikroTik)</h3>
+              <p>Portal HTTPS com CPF e senha, código de visitante com expiração automática e bloqueio em segundos.</p>
+              <div class="mini-log">
+                <div class="log-row"><span>Ana Silva • Financeiro</span><span class="log-ok">ONLINE</span></div>
+                <div class="log-row"><span>Visitante #48 • 2h</span><span class="log-ok">ATIVO</span></div>
+                <div class="log-row"><span>Túnel WireGuard RB750</span><span class="log-ok">CONECTADO</span></div>
+              </div>
+            </div>
+
+            <div class="preview-panel">
+              <div class="panel-top">
+                <div class="panel-icon"><i data-lucide="scan-face"></i></div>
+                <span class="panel-badge">CONTROLE DE ACESSO</span>
+              </div>
+              <h3>Portas &amp; Reconhecimento Facial</h3>
+              <p>Integração nativa com terminais faciais Hikvision, abertura remota auditada e bloqueio sincronizado com o Wi-Fi.</p>
+              <div class="mini-log">
+                <div class="log-row"><span>Porta Recepção • Facial</span><span class="log-ok">LIBERADO</span></div>
+                <div class="log-row"><span>Porta CPD / TI</span><span class="log-accent">RESTRITO</span></div>
+                <div class="log-row"><span>Funcionamento Offline</span><span class="log-ok">GARANTIDO</span></div>
+              </div>
+            </div>
+
+            <div class="preview-panel">
+              <div class="panel-top">
+                <div class="panel-icon"><i data-lucide="clock"></i></div>
+                <span class="panel-badge">PONTO &amp; PRESENÇA</span>
+              </div>
+              <h3>Controle de Ponto e Relatórios</h3>
+              <p>Registros diários de entrada, saída e permanência por setor com exportação direta para planilhas Excel (.xlsx).</p>
+              <div class="mini-log">
+                <div class="log-row"><span>Entrada registrada</span><span class="log-ok">08:02:14</span></div>
+                <div class="log-row"><span>Presença por Setor</span><span class="log-ok">100% AUDITADO</span></div>
+                <div class="log-row"><span>Exportação RH</span><span class="log-ok">EXCEL .XLSX</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CORE MODULES -->
+    <section class="section" id="modulos">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span>ARQUITETURA UNIFICADA</span></div>
+          <h2>Três controles críticos integrados em <span class="text-gradient">uma só plataforma</span></h2>
+          <p>Cadastre ou bloqueie um colaborador uma única vez: o Access Hub sincroniza automaticamente a rede Wi-Fi, as portas físicas e os relatórios de jornada.</p>
+        </div>
+
+        <div class="pillars-stack">
+          <!-- MODULE 1: WI-FI -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-meta">
+                <span class="pillar-tag">01 / REDE WIRELESS</span>
+                <span class="mono-text">MIKROTIK ROUTEROS 7 • RADIUS • WIREGUARD</span>
+              </div>
+              <h3>Controle de Acesso à Rede Wireless (Wi-Fi)</h3>
+              <p class="pillar-desc">
+                Controle total sobre quem usa a internet em uma ou várias unidades sem precisar de IP fixo nem abrir portas no roteador. O equipamento conecta ao servidor em nuvem por túnel criptografado <strong>WireGuard</strong> e autentica usuários via <strong>RADIUS</strong> em HTTPS.
+              </p>
+              <ul class="check-list">
+                <li><i data-lucide="check"></i> <span>Login de funcionários com CPF e senha (ou Primeiro Acesso rápido)</span></li>
+                <li><i data-lucide="check"></i> <span>Visitantes por código temporário (horas/dias) ou pedido de aprovação</span></li>
+                <li><i data-lucide="check"></i> <span>O roteador nunca vê o CPF nem a senha (token único de 60s)</span></li>
+                <li><i data-lucide="check"></i> <span>Bloqueio e desconexão imediata em segundos pelo painel</span></li>
+                <li><i data-lucide="check"></i> <span>Aparelhos liberados do login por MAC (mantendo rastreio no usuário)</span></li>
+                <li><i data-lucide="check"></i> <span>Acesso remoto seguro ao Winbox pelo túnel, sem expor portas</span></li>
+              </ul>
+            </div>
+
+            <div class="pillar-spec-box">
+              <div class="spec-row">
+                <span>CADASTRO EM LOTE</span>
+                <strong>Importação de funcionários via planilha Excel (.xlsx)</strong>
+              </div>
+              <div class="spec-row">
+                <span>DISPOSITIVOS DE REDE</span>
+                <strong>Passe livre por IP para impressoras, TVs e câmeras</strong>
+              </div>
+              <div class="spec-row">
+                <span>CONFIGURAÇÃO RÁPIDA</span>
+                <strong>Script .rsc pronto gerado automaticamente para o MikroTik</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- MODULE 2: ACCESS CONTROL -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-meta">
+                <span class="pillar-tag">02 / CONTROLE DE ACESSO FÍSICO</span>
+                <span class="mono-text">RECONHECIMENTO FACIAL • HIKVISION ISAPI</span>
+              </div>
+              <h3>Controle de Acesso de Portas por Reconhecimento Facial</h3>
+              <p class="pillar-desc">
+                Gerencie portas, catracas e áreas restritas diretamente do mesmo painel do Wi-Fi. Integração nativa com equipamentos de reconhecimento facial <strong>Hikvision</strong> operando dentro do túnel seguro, sem nenhuma porta exposta na internet.
+              </p>
+              <ul class="check-list">
+                <li><i data-lucide="check"></i> <span>Envio de foto e liberação por porta direto no cadastro do colaborador</span></li>
+                <li><i data-lucide="check"></i> <span>Visitantes com facial temporário expirando junto com o Wi-Fi</span></li>
+                <li><i data-lucide="check"></i> <span>Abertura remota de portas à distância com registro em auditoria</span></li>
+                <li><i data-lucide="check"></i> <span>Bloquear o funcionário derruba Wi-Fi e bloqueia portas na hora</span></li>
+                <li><i data-lucide="check"></i> <span>Privacidade LGPD: biometria no terminal, sem guardar foto na nuvem</span></li>
+                <li><i data-lucide="check"></i> <span>Alta disponibilidade: portas continuam abrindo mesmo sem internet</span></li>
+              </ul>
+            </div>
+
+            <div class="pillar-spec-box">
+              <div class="spec-row">
+                <span>EQUIPAMENTOS HOMOLOGADOS</span>
+                <strong>Linha Facial Hikvision (ex.: DS-K1T342MWX) via ISAPI HTTPS</strong>
+              </div>
+              <div class="spec-row">
+                <span>TERMO DE CONSENTIMENTO</span>
+                <strong>Confirmação de autorização biométrica alinhada à LGPD</strong>
+              </div>
+              <div class="spec-row">
+                <span>SINCRONIZAÇÃO RESILIENTE</span>
+                <strong>Retentativa automática a cada minuto se um terminal ficar offline</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- MODULE 3: TIME & ATTENDANCE -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-meta">
+                <span class="pillar-tag">03 / CONTROLE DE PONTO &amp; PRESENÇA</span>
+                <span class="mono-text">HISTÓRICO DIÁRIO • RELATÓRIOS GERENCIAIS • EXCEL</span>
+              </div>
+              <h3>Controle de Ponto, Presença e Auditoria de Jornada</h3>
+              <p class="pillar-desc">
+                Transforme os registros faciais das portas e as sessões autenticadas da rede em inteligência operacional para o RH e a diretoria. Acompanhe entradas, saídas, permanência por setor e histórico completo com apenas alguns cliques.
+              </p>
+              <ul class="check-list">
+                <li><i data-lucide="check"></i> <span>Leitura direta dos registros diários de passagem nos terminais faciais</span></li>
+                <li><i data-lucide="check"></i> <span>Horário exato de entrada, saída e permanência por colaborador</span></li>
+                <li><i data-lucide="check"></i> <span>Filtros por período (Hoje, 7d, 30d, 90d, 1 ano), unidade e setor</span></li>
+                <li><i data-lucide="check"></i> <span>Exportação instantânea de relatórios completos em Excel (.xlsx)</span></li>
+                <li><i data-lucide="check"></i> <span>Comparativo de atividade entre períodos e auditoria por empresa</span></li>
+                <li><i data-lucide="check"></i> <span>Zero fraude: identificação biométrica vinculada ao CPF do colaborador</span></li>
+              </ul>
+            </div>
+
+            <div class="pillar-spec-box">
+              <div class="spec-row">
+                <span>VISÃO UNIFICADA RH + TI</span>
+                <strong>Presença física no terminal + atividade autenticada na rede</strong>
+              </div>
+              <div class="spec-row">
+                <span>TRILHA DE AUDITORIA</span>
+                <strong>Registro imutável de acessos, liberações e aberturas remotas</strong>
+              </div>
+              <div class="spec-row">
+                <span>PRONTO PARA MULTIEMPRESA</span>
+                <strong>Relatórios 100% isolados por empresa, filial e departamento</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span>FLUXO EM TEMPO REAL</span></div>
+          <h2>Como o Access Hub opera na <span class="text-gradient">sua infraestrutura</span></h2>
+          <p>Implantação rápida e segura sobre a rede que sua empresa já possui, gerenciada em nuvem pela Pilter Tecnologia.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Túnel Seguro sem IP Fixo</h3>
+            <p>O roteador MikroTik da unidade abre um túnel criptografado WireGuard até o servidor na nuvem. Nenhuma porta fica aberta na internet.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Cadastro Único da Equipe</h3>
+            <p>O gestor cadastra colaboradores um a um ou via planilha Excel, definindo setor, acesso ao Wi-Fi, rosto nas portas e controle de ponto.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Autenticação &amp; Biometria</h3>
+            <p>No Wi-Fi, o usuário entra via portal HTTPS; na porta, passa o rosto no terminal Hikvision com liberação instantânea e registro de horário.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Relatórios &amp; Bloqueio em 1 Clique</h3>
+            <p>Acompanhe entradas, saídas e uso de rede em tempo real. Em caso de desligamento, um clique bloqueia Wi-Fi e portas simultaneamente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE, ROLES & SECURITY -->
+    <section class="section" id="governanca">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span>GOVERNANÇA MULTIEMPRESA &amp; LGPD</span></div>
+          <h2>Permissões por perfil e <span class="text-gradient">segurança de nível bancário</span></h2>
+          <p>Desenvolvido com isolamento rigoroso entre empresas e diretrizes de segurança aplicadas desde a arquitetura.</p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-card">
+            <span class="pillar-tag">NÍVEL 1</span>
+            <h3>Super Administrador</h3>
+            <p>Visão completa de todas as empresas, criação e desativação de unidades, gestão de administradores e acesso remoto Winbox via túnel.</p>
+          </div>
+          <div class="role-card">
+            <span class="pillar-tag">NÍVEL 2</span>
+            <h3>Administrador de Unidade</h3>
+            <p>Gerencia todos os acessos, roteadores, portas faciais, relatórios de ponto/rede e administradores de setor da sua empresa.</p>
+          </div>
+          <div class="role-card">
+            <span class="pillar-tag">NÍVEL 3</span>
+            <h3>Administrador de Setor</h3>
+            <p>Cadastra colaboradores do seu departamento, aprova pedidos de acesso de visitantes e libera rostos nas portas autorizadas.</p>
+          </div>
+        </div>
+
+        <div class="security-banner">
+          <div class="sec-item">
+            <strong>Duplo Fator (2FA) + Google</strong>
+            <span>Autenticador TOTP, código por e-mail e login corporativo Google.</span>
+          </div>
+          <div class="sec-item">
+            <strong>CPF Criptografado (LGPD)</strong>
+            <span>Criptografia em banco PostgreSQL e mascaramento nos registros.</span>
+          </div>
+          <div class="sec-item">
+            <strong>Zero Portas Expostas</strong>
+            <span>Toda comunicação com MikroTik e faciais roda dentro do WireGuard.</span>
+          </div>
+          <div class="sec-item">
+            <strong>Implantação &amp; Suporte Pilter</strong>
+            <span>Consultoria completa, backup automatizado e suporte técnico direto.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO / CONTACT FORM -->
+    <section class="section" id="demonstracao">
+      <div class="container">
+        <div class="demo-grid">
+          <div class="demo-copy">
+            <div class="eyebrow"><span>SOLICITE UMA APRESENTAÇÃO</span></div>
+            <h2>Leve o <span class="text-gradient">Access Hub by Pilter</span> para sua empresa.</h2>
+            <p>
+              Nossa equipe de Consultoria em TI faz o diagnóstico da sua rede, configura os roteadores MikroTik, integra os terminais de reconhecimento facial e entrega a plataforma pronta para operar.
+            </p>
+            <ul class="demo-bullets">
+              <li><i data-lucide="check-circle-2"></i> <span>Demonstração ao vivo do painel multiempresa</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span>Avaliação de compatibilidade com seus roteadores e portas</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span>Implantação assistida com backup e zero parada</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span>Atendimento direto pelo WhatsApp (21) 98105-7448</span></li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <h3>Agendar Demonstração via WhatsApp</h3>
+            <p class="form-sub">Preencha abaixo e fale direto com a engenharia da Pilter Tecnologia.</p>
+
+            <form id="accessHubForm" class="hub-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="hubNome">Seu Nome *</label>
+                  <input type="text" id="hubNome" required placeholder="Ex: Roberto Almeida" />
+                </div>
+                <div class="form-group">
+                  <label for="hubEmpresa">Empresa / Instituição *</label>
+                  <input type="text" id="hubEmpresa" required placeholder="Nome da empresa ou grupo" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="hubTelefone">WhatsApp / Telefone *</label>
+                  <input type="tel" id="hubTelefone" required placeholder="(21) 99999-9999" />
+                </div>
+                <div class="form-group">
+                  <label for="hubUsuarios">Quantidade estimada de usuários *</label>
+                  <select id="hubUsuarios" required>
+                    <option value="Até 50 usuários">Até 50 usuários</option>
+                    <option value="50 a 200 usuários">50 a 200 usuários</option>
+                    <option value="200 a 500 usuários">200 a 500 usuários</option>
+                    <option value="Mais de 500 usuários / Múltiplas unidades">+500 usuários / Múltiplas unidades</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="hubModulo">Módulos de Interesse *</label>
+                <select id="hubModulo" required>
+                  <option value="Plataforma Completa (Wi-Fi + Portas Faciais + Controle de Ponto)">Plataforma Completa (Wi-Fi + Portas Faciais + Controle de Ponto)</option>
+                  <option value="Controle de Acesso Wi-Fi (MikroTik + Portal Captive)">Controle de Acesso Wi-Fi (MikroTik + Portal Captive)</option>
+                  <option value="Controle de Acesso Físico (Portas & Reconhecimento Facial)">Controle de Acesso Físico (Portas &amp; Reconhecimento Facial)</option>
+                  <option value="Controle de Ponto & Presença">Controle de Ponto &amp; Presença</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="hubObs">Detalhes da sua estrutura (Opcional)</label>
+                <textarea id="hubObs" rows="3" placeholder="Ex: Quantas unidades/filiais, se já possui MikroTik ou terminais faciais Hikvision..."></textarea>
+              </div>
+
+              <div class="lgpd-box">
+                <label>
+                  <input type="checkbox" required />
+                  <span>Concordo com o tratamento dos meus dados pela <strong>Pilter Tecnologia LTDA (CNPJ 11.040.665/0001-45)</strong> para atendimento comercial e demonstração do Access Hub, conforme a LGPD (Lei nº 13.709/2018). *</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp btn-block">
+                <i data-lucide="send" class="icon-sm"></i>
+                <span>Solicitar Demonstração no WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Pilter Tecnologia LTDA</strong> • CNPJ 11.040.665/0001-45 — Access Hub by Pilter
+        <p>Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD).</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Página Inicial</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#segunda-via">2ª Via de Fatura</a>
+        <a href="https://wa.me/5521981057448" target="_blank" rel="noopener">WhatsApp (21) 98105-7448</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    const telInput = document.getElementById('hubTelefone');
+    if (telInput) {
+      telInput.addEventListener('input', (e) => {
+        const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+        if (d.length > 6) {
+          e.target.value = d.length === 11
+            ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+            : `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+        } else if (d.length > 2) {
+          e.target.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        } else if (d.length > 0) {
+          e.target.value = `(${d}`;
+        }
+      });
+    }
+
+    const hubForm = document.getElementById('accessHubForm');
+    if (hubForm) {
+      hubForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('hubNome').value.trim();
+        const empresa = document.getElementById('hubEmpresa').value.trim();
+        const tel = document.getElementById('hubTelefone').value.trim();
+        const usuarios = document.getElementById('hubUsuarios').value;
+        const modulo = document.getElementById('hubModulo').value;
+        const obs = document.getElementById('hubObs').value.trim();
+
+        const lines = [
+          'Olá, *Pilter Tecnologia*! Gostaria de agendar uma demonstração do *Access Hub by Pilter*:',
+          '',
+          `*Nome:* ${nome}`,
+          `*Empresa:* ${empresa}`,
+          `*WhatsApp:* ${tel}`,
+          `*Porte:* ${usuarios}`,
+          `*Módulos de Interesse:* ${modulo}`
+        ];
+        if (obs) lines.push(`*Observações:* ${obs}`);
+
+        window.open(
+          `https://wa.me/5521981057448?text=${encodeURIComponent(lines.join('\n'))}`,
+          '_blank',
+          'noopener'
+        );
+      });
+    }
+  </script>
+</body>
+</html>
