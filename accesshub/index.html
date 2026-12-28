@@ -54,11 +54,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegação Access Hub">
+        <a href="#telas">Telas do Sistema</a>
         <a href="#modulos">Módulos</a>
         <a href="#como-funciona">Como Funciona</a>
         <a href="#governanca">Segurança &amp; Perfis</a>
         <a href="/">Site Pilter</a>
-        <a href="/blog/">Blog</a>
       </nav>
 
       <a href="#demonstracao" class="btn btn-dark btn-sm">
@@ -151,6 +151,49 @@
                 <div class="log-row"><span>Presença por Setor</span><span class="log-ok">100% AUDITADO</span></div>
                 <div class="log-row"><span>Exportação RH</span><span class="log-ok">EXCEL .XLSX</span></div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL SYSTEM SCREENSHOTS SHOWCASE -->
+    <section class="section" id="telas">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span>INTERFACE LIMPA E INTUITIVA</span></div>
+          <h2>Conheça o painel real do <span class="text-gradient">Access Hub by Pilter</span></h2>
+          <p>Desenvolvido para ser operado com facilidade tanto pela equipe de TI quanto pelos gestores de unidade e setor — sem menus confusos.</p>
+        </div>
+
+        <div class="screens-tabs" role="tablist">
+          <button type="button" class="screen-tab active" data-screen="painel-empresa">Painel Completo da Empresa</button>
+          <button type="button" class="screen-tab" data-screen="empresas">Gestão Multiempresa &amp; Backups</button>
+          <button type="button" class="screen-tab" data-screen="menu-geral">Menu Super Administrador</button>
+        </div>
+
+        <div class="screen-frame">
+          <div class="screen-panel active" id="screen-painel-empresa">
+            <img src="/accesshub/tela-painel-empresa.png" alt="Painel completo do Access Hub by Pilter exibindo Conectados, Roteadores, Relatórios, Funcionários, Setores, Visitantes, Liberados do login, Passe livre, Portas e Registro" loading="lazy" />
+            <div class="screen-caption">
+              <strong>Painel Unificado por Empresa (Exemplo: Empresa A)</strong>
+              <span>Acesso rápido a Conectados, Roteadores, Relatórios, Funcionários, Setores, Visitantes, Liberados do login, Passe livre, Portas Faciais e Registro.</span>
+            </div>
+          </div>
+
+          <div class="screen-panel" id="screen-empresas">
+            <img src="/accesshub/tela-empresas.png" alt="Tela de gestão multiempresa do Access Hub by Pilter com Empresa A, Empresa B e status de backup testado" loading="lazy" />
+            <div class="screen-caption">
+              <strong>Gestão Multiempresa com Isolamento Total e Backup Testado</strong>
+              <span>Acompanhe conectados, funcionários, roteadores e status de cada empresa (Empresa A, Empresa B...) com desativação instantânea e cópia de segurança verificada diariamente.</span>
+            </div>
+          </div>
+
+          <div class="screen-panel" id="screen-menu-geral">
+            <img src="/accesshub/tela-menu-geral.png" alt="Menu geral do Super Administrador no Access Hub by Pilter" loading="lazy" />
+            <div class="screen-caption">
+              <strong>Visão Executiva do Super Administrador</strong>
+              <span>Controle centralizado de Empresas, Administradores com 2FA, Acesso Remoto Winbox via túnel WireGuard e Minha Conta.</span>
             </div>
           </div>
         </div>
@@ -465,6 +508,18 @@
     if (window.lucide) {
       window.lucide.createIcons();
     }
+
+    // Real system screenshots tabs
+    document.querySelectorAll('.screen-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-screen');
+        document.querySelectorAll('.screen-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.screen-panel').forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.getElementById('screen-' + target);
+        if (panel) panel.classList.add('active');
+      });
+    });
 
     const telInput = document.getElementById('hubTelefone');
     if (telInput) {
