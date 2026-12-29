@@ -2220,3 +2220,231 @@ a.channel-card:hover {
     justify-content: flex-end;
   }
 }
+
+/* ==========================================================================
+   CREATIVE IT CONSULTING INTERACTIVE ANIMATIONS (Clean & Playful on White)
+   ========================================================================== */
+
+/* 1. Hero Live NOC Console & Crisis Simulator */
+.ti-live-console {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.ti-live-console.state-crisis {
+  background: rgba(217, 56, 35, 0.06);
+  border-color: rgba(217, 56, 35, 0.35);
+  animation: subtleShake 0.42s ease-in-out;
+}
+
+.ti-live-console.state-fixing {
+  background: rgba(224, 125, 22, 0.07);
+  border-color: rgba(224, 125, 22, 0.35);
+}
+
+.ti-live-console.state-fixed {
+  background: rgba(22, 163, 74, 0.07);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.console-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.console-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.68rem;
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  transition: background-color 0.25s ease;
+}
+
+.ti-live-console.state-crisis .console-badge {
+  background: var(--pilter-red);
+}
+
+.ti-live-console.state-fixing .console-badge {
+  background: var(--pilter-orange);
+}
+
+.ti-live-console.state-fixed .console-badge {
+  background: #16A34A;
+}
+
+.console-msg {
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.btn-crisis {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  background: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-crisis:hover:not(:disabled) {
+  border-color: var(--pilter-red);
+  color: var(--pilter-red);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 56, 35, 0.12);
+}
+
+.btn-crisis:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@keyframes subtleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* 2. Before vs After Pilter TI Toggle Card */
+.mode-switch {
+  display: inline-flex;
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mode-btn.active {
+  background: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+.pilter-mode-card[data-mode="chaos"] .mode-btn.active {
+  background: var(--pilter-red);
+}
+
+.mode-fun-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  transition: var(--transition);
+}
+
+.mode-emoji {
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.pilter-mode-card[data-mode="chaos"] {
+  border-color: rgba(217, 56, 35, 0.35);
+  background: rgba(217, 56, 35, 0.03);
+}
+
+.pilter-mode-card[data-mode="chaos"] .mode-emoji {
+  animation: chaosWobble 0.8s ease-in-out infinite;
+}
+
+.pilter-mode-card[data-mode="chaos"] .bar-fill {
+  background: linear-gradient(90deg, #DC2626, #F59E0B);
+}
+
+.pilter-mode-card .bar-fill {
+  transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+@keyframes chaosWobble {
+  0%, 100% { transform: rotate(-7deg) scale(1); }
+  50% { transform: rotate(7deg) scale(1.1); }
+}
+
+/* 3. Playful Micro-Animations on Module & Service Icons */
+.floating-module:hover .module-icon,
+.bento-card:hover .card-icon-large,
+.why-card:hover .why-icon {
+  animation: iconPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  border-color: var(--pilter-orange);
+  color: var(--pilter-red);
+}
+
+.floating-module:hover .module-metric i,
+.floating-module:hover .module-metric svg {
+  transform: translate(3px, -3px);
+  transition: transform 0.2s ease;
+}
+
+@keyframes iconPop {
+  0% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.12) rotate(-6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 4. Smooth Scroll Reveal Entrance */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ti-live-console.state-crisis,
+  .pilter-mode-card[data-mode="chaos"] .mode-emoji,
+  .floating-module:hover .module-icon {
+    animation: none;
+  }
+}

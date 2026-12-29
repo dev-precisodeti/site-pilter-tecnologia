@@ -136,11 +136,25 @@
               </div>
               <div class="window-title mono-text">
                 <img src="logo-icone.png" alt="" class="window-mini-icon" />
-                <span>pilter-core://telemetria-tempo-real</span>
+                <span>pilter-core://consultoria-ti-ao-vivo</span>
               </div>
-              <div class="window-status">
+              <div class="window-status" id="heroLiveStatus">
                 <span class="status-dot"></span>
-                <span class="mono-text">REDE OPERACIONAL 100%</span>
+                <span class="mono-text" id="heroLiveStatusText">TI &amp; REDE OPERACIONAL 100%</span>
+              </div>
+            </div>
+
+            <!-- Interactive Fun IT Consulting Live Ticker & Crisis Simulator -->
+            <div class="ti-live-console" id="tiLiveConsole">
+              <div class="console-left">
+                <span class="console-badge mono-text" id="consoleBadge">NOC ATIVO</span>
+                <span class="console-msg mono-text" id="consoleMsg">Monitorando servidores, firewall, links e Wi-Fi corporativo em tempo real...</span>
+              </div>
+              <div class="console-actions">
+                <button type="button" class="btn-crisis" id="simulateCrisisBtn" title="Teste a resposta da Consultoria Pilter">
+                  <i data-lucide="zap" class="icon-xs"></i>
+                  <span>Simular Crise de TI</span>
+                </button>
               </div>
             </div>
 
@@ -280,28 +294,37 @@
             </div>
 
             <div class="bento-diagram">
-              <div class="diagram-surface">
+              <div class="diagram-surface pilter-mode-card" id="pilterModeCard" data-mode="pilter">
                 <div class="diagram-header">
-                  <span class="mono-text">GOVERNANÇA &amp; NOC TI 360°</span>
-                  <span class="badge-live">ATIVO</span>
+                  <span class="mono-text" id="modeHeaderLabel">GOVERNANÇA &amp; NOC TI 360°</span>
+                  <div class="mode-switch" role="group" aria-label="Comparar TI sem e com Pilter">
+                    <button type="button" class="mode-btn" data-set-mode="chaos">Sem TI</button>
+                    <button type="button" class="mode-btn active" data-set-mode="pilter">Com Pilter</button>
+                  </div>
                 </div>
+
+                <div class="mode-fun-banner" id="modeFunBanner">
+                  <span class="mode-emoji" id="modeEmoji">🛡️</span>
+                  <span id="modeQuote">Sexta-feira 17h55 e tudo rodando liso. Zero chamados críticos!</span>
+                </div>
+
                 <div class="speed-bars">
                   <div class="speed-row">
                     <div class="speed-label">
-                      <span>Monitoramento Preventivo</span>
-                      <strong class="mono-text">24/7</strong>
+                      <span id="bar1Label">Estabilidade &amp; Monitoramento</span>
+                      <strong class="mono-text" id="bar1Val">99.98%</strong>
                     </div>
-                    <div class="bar-track"><div class="bar-fill"></div></div>
+                    <div class="bar-track"><div class="bar-fill" id="bar1Fill" style="width: 100%;"></div></div>
                   </div>
                   <div class="speed-row">
                     <div class="speed-label">
-                      <span>Conformidade &amp; Segurança</span>
-                      <strong class="mono-text">100%</strong>
+                      <span id="bar2Label">Blindagem &amp; Backup Automático</span>
+                      <strong class="mono-text" id="bar2Val">100%</strong>
                     </div>
-                    <div class="bar-track"><div class="bar-fill"></div></div>
+                    <div class="bar-track"><div class="bar-fill" id="bar2Fill" style="width: 100%;"></div></div>
                   </div>
                 </div>
-                <div class="route-badges">
+                <div class="route-badges" id="modeBadges">
                   <div class="route-chip"><i data-lucide="shield-check"></i> Firewall &amp; Backup Cloud</div>
                   <div class="route-chip"><i data-lucide="server-cog"></i> Help Desk &amp; Servidores</div>
                 </div>

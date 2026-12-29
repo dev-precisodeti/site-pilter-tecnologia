@@ -232,6 +232,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Asaas 2ª Via de Fatura Portal Lookup
   initAsaasInvoicePortal();
+
+  // 11. Creative IT Consulting Interactive Animations
+  initTiConsultingAnimations();
 });
 
 function formatCurrencyBRL(value) {
@@ -625,5 +628,181 @@ function initLgpdCompliance() {
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
+  }
+}
+
+/**
+ * Creative & Fun IT Consulting Animations:
+ * 1. Hero Live NOC Ticker + Interactive "Simular Crise de TI" button
+ * 2. "Sem TI (Caos)" vs "Com Pilter (Paz 360°)" interactive toggle
+ * 3. Smooth Scroll Reveal & Animated KPI Counters
+ */
+function initTiConsultingAnimations() {
+  // --- 1. Live NOC Console & Crisis Simulator ---
+  const consoleEl = document.getElementById('tiLiveConsole');
+  const badgeEl = document.getElementById('consoleBadge');
+  const msgEl = document.getElementById('consoleMsg');
+  const crisisBtn = document.getElementById('simulateCrisisBtn');
+  const heroStatusText = document.getElementById('heroLiveStatusText');
+
+  const idleFeed = [
+    { badge: 'NOC ATIVO', msg: 'Monitorando servidores, firewall, links e Wi-Fi corporativo em tempo real...' },
+    { badge: 'BACKUP OK', msg: 'Cópia de segurança 3-2-1 verificada na nuvem — 0 arquivos pendentes.' },
+    { badge: 'FIREWALL', msg: '14 tentativas de varredura externa bloqueadas silenciosamente na última hora.' },
+    { badge: 'WI-FI 6/7', msg: 'Rede corporativa operando com latência de 1.7ms e 0% de perda de pacotes.' }
+  ];
+
+  const crises = [
+    {
+      alert: 'ALERTA: Sexta-feira 17h55 — alguém tropeçou no cabo do servidor principal!',
+      fixing: 'PILTER ATUANDO: Acionando failover automático + link de contingência em 1.2s...',
+      fixed: 'RESOLVIDO! Operação mantida sem ninguém perceber. Bom fim de semana!'
+    },
+    {
+      alert: 'ALERTA: Colaborador clicou em "Boleto_Urgente_Final_v2.exe" no e-mail!',
+      fixing: 'PILTER ATUANDO: Firewall isolando estação + antivírus gerenciado neutralizando ameaça...',
+      fixed: 'BLINDADO! Ransomware bloqueado antes de criptografar um único arquivo.'
+    },
+    {
+      alert: 'ALERTA: "A internet tá lenta!" — 80 pessoas conectadas na reunião da diretoria.',
+      fixing: 'PILTER ATUANDO: Balanceando banda via QoS e priorizando videoconferência e ERP...',
+      fixed: 'ESTABILIZADO! Latência em 1.8ms e vídeo em 4K rodando liso.'
+    },
+    {
+      alert: 'ALERTA: Rompimento de fibra na rua derrubou a operadora local!',
+      fixing: 'PILTER ATUANDO: Comutando tráfego para rota óptica redundante + contingência Satélite...',
+      fixed: 'ZERO PARADA! Sistemas, PDVs e telefonia VoIP 100% online.'
+    }
+  ];
+
+  let idleIdx = 0;
+  let crisisIdx = 0;
+  let isSimulating = false;
+
+  if (consoleEl && badgeEl && msgEl) {
+    setInterval(() => {
+      if (isSimulating) return;
+      idleIdx = (idleIdx + 1) % idleFeed.length;
+      badgeEl.textContent = idleFeed[idleIdx].badge;
+      msgEl.textContent = idleFeed[idleIdx].msg;
+    }, 5500);
+  }
+
+  if (crisisBtn && consoleEl && badgeEl && msgEl) {
+    crisisBtn.addEventListener('click', () => {
+      if (isSimulating) return;
+      isSimulating = true;
+      crisisBtn.disabled = true;
+
+      const scenario = crises[crisisIdx % crises.length];
+      crisisIdx++;
+
+      // Stage 1: Crisis Alert
+      consoleEl.classList.remove('state-fixing', 'state-fixed');
+      consoleEl.classList.add('state-crisis');
+      badgeEl.textContent = 'CRISE DETECTADA';
+      msgEl.textContent = scenario.alert;
+      if (heroStatusText) heroStatusText.textContent = 'ALERTA RECEBIDO NO NOC';
+
+      // Stage 2: Pilter Acting
+      setTimeout(() => {
+        consoleEl.classList.remove('state-crisis');
+        consoleEl.classList.add('state-fixing');
+        badgeEl.textContent = 'PILTER RESOLVENDO';
+        msgEl.textContent = scenario.fixing;
+        if (heroStatusText) heroStatusText.textContent = 'MITIGAÇÃO AUTOMÁTICA...';
+      }, 1500);
+
+      // Stage 3: Resolved!
+      setTimeout(() => {
+        consoleEl.classList.remove('state-fixing');
+        consoleEl.classList.add('state-fixed');
+        badgeEl.textContent = 'BLINDADO ✓';
+        msgEl.textContent = scenario.fixed;
+        if (heroStatusText) heroStatusText.textContent = 'TI & REDE OPERACIONAL 100%';
+        crisisBtn.disabled = false;
+      }, 3300);
+
+      // Stage 4: Return to calm state
+      setTimeout(() => {
+        consoleEl.classList.remove('state-fixed');
+        isSimulating = false;
+      }, 7200);
+    });
+  }
+
+  // --- 2. "Sem TI (Caos)" vs "Com Pilter (Paz 360°)" Toggle ---
+  const modeCard = document.getElementById('pilterModeCard');
+  if (modeCard) {
+    const modeBtns = modeCard.querySelectorAll('[data-set-mode]');
+    const headerLabel = document.getElementById('modeHeaderLabel');
+    const emojiEl = document.getElementById('modeEmoji');
+    const quoteEl = document.getElementById('modeQuote');
+    const bar1Label = document.getElementById('bar1Label');
+    const bar1Val = document.getElementById('bar1Val');
+    const bar1Fill = document.getElementById('bar1Fill');
+    const bar2Label = document.getElementById('bar2Label');
+    const bar2Val = document.getElementById('bar2Val');
+    const bar2Fill = document.getElementById('bar2Fill');
+    const badgesEl = document.getElementById('modeBadges');
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-set-mode');
+        modeCard.setAttribute('data-mode', mode);
+        modeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+        if (mode === 'chaos') {
+          if (headerLabel) headerLabel.textContent = 'TI NO IMPROVISO • 4 ALERTAS';
+          if (emojiEl) emojiEl.textContent = '🔥';
+          if (quoteEl) quoteEl.textContent = '"Alguém reinicia o roteador! Cadê o backup? Acho que tava no pen drive..."';
+          if (bar1Label) bar1Label.textContent = 'Estabilidade da Rede';
+          if (bar1Val) bar1Val.textContent = '34%';
+          if (bar1Fill) bar1Fill.style.width = '34%';
+          if (bar2Label) bar2Label.textContent = 'Proteção & Backup Real';
+          if (bar2Val) bar2Val.textContent = '12%';
+          if (bar2Fill) bar2Fill.style.width = '12%';
+          if (badgesEl) {
+            badgesEl.innerHTML =
+              '<div class="route-chip">⚠️ Rack Macarronada</div>' +
+              '<div class="route-chip">⏳ Sem SLA de Suporte</div>';
+          }
+        } else {
+          if (headerLabel) headerLabel.textContent = 'GOVERNANÇA & NOC TI 360°';
+          if (emojiEl) emojiEl.textContent = '🛡️';
+          if (quoteEl) quoteEl.textContent = 'Sexta-feira 17h55 e tudo rodando liso. Zero chamados críticos!';
+          if (bar1Label) bar1Label.textContent = 'Estabilidade & Monitoramento';
+          if (bar1Val) bar1Val.textContent = '99.98%';
+          if (bar1Fill) bar1Fill.style.width = '100%';
+          if (bar2Label) bar2Label.textContent = 'Blindagem & Backup Automático';
+          if (bar2Val) bar2Val.textContent = '100%';
+          if (bar2Fill) bar2Fill.style.width = '100%';
+          if (badgesEl) {
+            badgesEl.innerHTML =
+              '<div class="route-chip"><i data-lucide="shield-check"></i> Firewall &amp; Backup Cloud</div>' +
+              '<div class="route-chip"><i data-lucide="server-cog"></i> Help Desk &amp; Servidores</div>';
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }
+      });
+    });
+  }
+
+  // --- 3. Smooth Scroll Reveal Entrance ---
+  const revealTargets = document.querySelectorAll('.bento-card, .metric-card, .why-card, .simulator-card, .invoice-portal-card');
+  if ('IntersectionObserver' in window && revealTargets.length > 0) {
+    revealTargets.forEach((el) => el.classList.add('reveal-item'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealTargets.forEach((el) => io.observe(el));
   }
 }
